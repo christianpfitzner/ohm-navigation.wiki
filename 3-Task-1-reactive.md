@@ -32,13 +32,39 @@ $`f_2`$ says how close an obstacle is; $`1 - f_2`$ how free the beam is. The nod
 
 Beams behind the robot ($`|\phi_i| > 90^\circ`$) get $`f_1 = 0`$.
 
-> ✏️ **STUDENT 1.1** &nbsp; 📄 [`student/reactive.py`, line 33](https://github.com/christianpfitzner/ohm-navigation/blob/master/student/reactive.py#L33) &nbsp; 💡 `python3 hint.py 1.1`
+> ✏️ **STUDENT 1.1** &nbsp; 📄 [`student/reactive.py`, lines 30–34](https://github.com/christianpfitzner/ohm-navigation/blob/master/student/reactive.py#L30-L34) &nbsp; 💡 `python3 hint.py 1.1`
 >
 > `reactive.py`, `weights(angles, ranges)`: the arrays `f1` and `f2`, one value per beam.
+>
+> <details><summary>Placeholder 1.1 in <code>student/reactive.py</code></summary>
+>
+> ```python
+> # f1 = (cos(2 phi) + 1) / 2, and 0 where |phi| > pi/2 (np.where(condition, a, b));
+> # f2 = 1 - 1 / (1 + e^(-5 r + 5))
+> # TODO STUDENT 1.1
+> raise NotImplementedError("STUDENT 1.1")
+> return f1, f2
+> ```
+>
+> </details>
 
-> ✏️ **STUDENT 1.2** &nbsp; 📄 [`student/reactive.py`, line 52](https://github.com/christianpfitzner/ohm-navigation/blob/master/student/reactive.py#L52) &nbsp; 💡 `python3 hint.py 1.2`
+> ✏️ **STUDENT 1.2** &nbsp; 📄 [`student/reactive.py`, lines 47–53](https://github.com/christianpfitzner/ohm-navigation/blob/master/student/reactive.py#L47-L53) &nbsp; 💡 `python3 hint.py 1.2`
 >
 > `reactive.py`, `steer(...)`: `alpha` from the two weighted sums; `d` the smallest range of the beams within $`\pm30^\circ`$ ahead minus the robot's radius 0.21 m; `v` after (5.2), at most $`v_{max}`$, never below 0. The goal term `gx`, `gy` is 0 for now.
+>
+> <details><summary>Placeholder 1.2 in <code>student/reactive.py</code></summary>
+>
+> ```python
+> # alpha: atan2 of the weighted sums of sin(phi_i) and cos(phi_i), with the weight `free` of every beam;
+> # the goal is one more beam: add gy to the sine sum and gx to the cosine sum.
+> # d: the smallest range of the beams `ahead`, minus ROBOT_RADIUS (the free way in front of the robot);
+> # v = v_max * d / d_max while d < d_max, else v_max; never below 0
+> # TODO STUDENT 1.2
+> raise NotImplementedError("STUDENT 1.2")
+> return alpha, v
+> ```
+>
+> </details>
 
 **First run.** No goal: the robot only avoids. Let it drive for two minutes.
 

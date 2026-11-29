@@ -32,9 +32,21 @@ The node picks the carrot: the first point of the path at least `lookahead` = 0.
 
 $`\mathrm{wrap}`$ brings the angle into $`(-\pi, \pi]`$. The node also takes the smaller of this $`v`$ and the $`v`$ of your reactive (5.2): it never drives faster than the free way ahead allows.
 
-> ✏️ **STUDENT 3.1** &nbsp; 📄 [`student/follow.py`, line 38](https://github.com/christianpfitzner/ohm-navigation/blob/master/student/follow.py#L38) &nbsp; 💡 `python3 hint.py 3.1`
+> ✏️ **STUDENT 3.1** &nbsp; 📄 [`student/follow.py`, lines 35–39](https://github.com/christianpfitzner/ohm-navigation/blob/master/student/follow.py#L35-L39) &nbsp; 💡 `python3 hint.py 3.1`
 >
 > `follow.py`, `drive_to(pose, target, v_max, k_turn)`: `v` and `omega` after the equation above.
+>
+> <details><summary>Placeholder 3.1 in <code>student/follow.py</code></summary>
+>
+> ```python
+> # delta_phi = phi_z - phi_r: the direction to the target (math.atan2) minus the heading, wrapped into
+> # (-pi, pi] with wrap(); omega = k_turn * delta_phi; v = v_max * cos(delta_phi), never below 0
+> # TODO STUDENT 3.1
+> raise NotImplementedError("STUDENT 3.1")
+> return v, omega
+> ```
+>
+> </details>
 
 Run it. The robot should drive to the goal without a contact.
 
@@ -46,9 +58,20 @@ ros2 launch ohm_navigation navigation.launch.py blocked:=true
 
 The path leads through the door it blocks. The node now writes every echo of the scan into the grid that no wall of the map explains, grows those cells by the radius, and plans again when the rest of the path runs through one of them. For that it needs the echoes as points in the hall.
 
-> ✏️ **STUDENT 3.2** &nbsp; 📄 [`student/follow.py`, line 53](https://github.com/christianpfitzner/ohm-navigation/blob/master/student/follow.py#L53) &nbsp; 💡 `python3 hint.py 3.2`
+> ✏️ **STUDENT 3.2** &nbsp; 📄 [`student/follow.py`, lines 51–54](https://github.com/christianpfitzner/ohm-navigation/blob/master/student/follow.py#L51-L54) &nbsp; 💡 `python3 hint.py 3.2`
 >
 > `follow.py`, `scan_points(pose, angles, ranges, range_max)`: $`x + r_i\cos(\phi_r + \phi_i)`$ and $`y + r_i\sin(\phi_r + \phi_i)`$ for all beams with an echo.
+>
+> <details><summary>Placeholder 3.2 in <code>student/follow.py</code></summary>
+>
+> ```python
+> # one line each for the x and the y of all hits in the hall: the angle of beam i in the hall is phi + phi_i
+> # TODO STUDENT 3.2
+> raise NotImplementedError("STUDENT 3.2")
+> return np.column_stack((px, py))
+> ```
+>
+> </details>
 
 Fill in table 4.
 
