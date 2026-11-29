@@ -27,12 +27,12 @@
 The node picks the carrot: the first point of the path at least `lookahead` = 0.3 m from the robot. You drive towards it:
 
 ```math
-\Delta\phi = \operatorname{wrap}\bigl(\operatorname{atan2}(y_c - y,\ x_c - x) - \phi_r\bigr), \qquad \omega = k_\text{turn}\,\Delta\phi, \qquad v = v_{max}\,\max\bigl(\cos\Delta\phi,\ 0\bigr).
+\Delta\phi = \mathrm{wrap}\bigl(\mathrm{atan2}(y_c - y,\ x_c - x) - \phi_r\bigr), \qquad \omega = k_\text{turn}\,\Delta\phi, \qquad v = v_{max}\,\max\bigl(\cos\Delta\phi,\ 0\bigr).
 ```
 
-$`\operatorname{wrap}`$ brings the angle into $`(-\pi, \pi]`$. The node also takes the smaller of this $`v`$ and the $`v`$ of your reactive (5.2): it never drives faster than the free way ahead allows.
+$`\mathrm{wrap}`$ brings the angle into $`(-\pi, \pi]`$. The node also takes the smaller of this $`v`$ and the $`v`$ of your reactive (5.2): it never drives faster than the free way ahead allows.
 
-> ✏️ **STUDENT 3.1** &nbsp; 💡 `python3 hint.py 3.1`
+> ✏️ **STUDENT 3.1** &nbsp; 📄 [`student/follow.py`, line 38](https://github.com/christianpfitzner/ohm-navigation/blob/master/student/follow.py#L38) &nbsp; 💡 `python3 hint.py 3.1`
 >
 > `follow.py`, `drive_to(pose, target, v_max, k_turn)`: `v` and `omega` after the equation above.
 
@@ -46,7 +46,7 @@ ros2 launch ohm_navigation navigation.launch.py blocked:=true
 
 The path leads through the door it blocks. The node now writes every echo of the scan into the grid that no wall of the map explains, grows those cells by the radius, and plans again when the rest of the path runs through one of them. For that it needs the echoes as points in the hall.
 
-> ✏️ **STUDENT 3.2** &nbsp; 💡 `python3 hint.py 3.2`
+> ✏️ **STUDENT 3.2** &nbsp; 📄 [`student/follow.py`, line 53](https://github.com/christianpfitzner/ohm-navigation/blob/master/student/follow.py#L53) &nbsp; 💡 `python3 hint.py 3.2`
 >
 > `follow.py`, `scan_points(pose, angles, ranges, range_max)`: $`x + r_i\cos(\phi_r + \phi_i)`$ and $`y + r_i\sin(\phi_r + \phi_i)`$ for all beams with an echo.
 

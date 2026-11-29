@@ -16,7 +16,7 @@
 
 Dijkstra closes cells in every direction, also away from the goal. A\* takes out of the queue the cell with the smallest $`f = c + h`$: the cost so far plus an estimate $`h`$ of the cost to the goal (script, A\*). The Euclidean distance (5.6) is never longer than the real way, so the path stays the shortest. In your code $`h`$ is the function `h` of 2.3: with `astar:=true` the node passes your estimate.
 
-> ✏️ **STUDENT Z.1** &nbsp; 💡 `python3 hint.py Z.1`
+> ✏️ **STUDENT Z.1** &nbsp; 📄 [`student/planner.py`, line 99](https://github.com/christianpfitzner/ohm-navigation/blob/master/student/planner.py#L99) &nbsp; 💡 `python3 hint.py Z.1`
 >
 > `planner.py`, `distance(cell, goal, resolution)`: the Euclidean distance between the two cells, in m.
 

@@ -27,16 +27,16 @@ The simplest navigation: the scan goes straight to the command. Weigh every beam
 $`f_2`$ says how close an obstacle is; $`1 - f_2`$ how free the beam is. The node weighs each beam with $`w_i = f_1(\phi_i)\,(1 - f_2(r_i))`$, so the sum points to the free space ahead:
 
 ```math
-\alpha = \operatorname{atan2}\Bigl(\sum_i \sin(\phi_i)\, w_i,\ \sum_i \cos(\phi_i)\, w_i\Bigr), \qquad \omega = k_\text{turn}\, \alpha .
+\alpha = \mathrm{atan2}\Bigl(\sum_i \sin(\phi_i)\, w_i,\ \sum_i \cos(\phi_i)\, w_i\Bigr), \qquad \omega = k_\text{turn}\, \alpha .
 ```
 
 Beams behind the robot ($`|\phi_i| > 90^\circ`$) get $`f_1 = 0`$.
 
-> ✏️ **STUDENT 1.1** &nbsp; 💡 `python3 hint.py 1.1`
+> ✏️ **STUDENT 1.1** &nbsp; 📄 [`student/reactive.py`, line 33](https://github.com/christianpfitzner/ohm-navigation/blob/master/student/reactive.py#L33) &nbsp; 💡 `python3 hint.py 1.1`
 >
 > `reactive.py`, `weights(angles, ranges)`: the arrays `f1` and `f2`, one value per beam.
 
-> ✏️ **STUDENT 1.2** &nbsp; 💡 `python3 hint.py 1.2`
+> ✏️ **STUDENT 1.2** &nbsp; 📄 [`student/reactive.py`, line 52](https://github.com/christianpfitzner/ohm-navigation/blob/master/student/reactive.py#L52) &nbsp; 💡 `python3 hint.py 1.2`
 >
 > `reactive.py`, `steer(...)`: `alpha` from the two weighted sums; `d` the smallest range of the beams within $`\pm30^\circ`$ ahead minus the robot's radius 0.21 m; `v` after (5.2), at most $`v_{max}`$, never below 0. The goal term `gx`, `gy` is 0 for now.
 
