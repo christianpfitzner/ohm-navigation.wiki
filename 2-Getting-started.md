@@ -20,7 +20,7 @@ colcon build --symlink-install --packages-select mecanum_lab_interfaces mecanum_
 source install/setup.bash
 ```
 
-You do not need to build again after a change to your code. Just start the node again.
+You do not need to build again after a change to your code. Start the node again.
 
 **Simulator.** One launch file starts the simulator in the hall `rooms`, the map, the monitor and RViz:
 
@@ -84,7 +84,7 @@ Every task starts with a box *Running*: what terminals 1 and 2 run. It ends with
 python3 hint.py 2.2
 ```
 
-`python3 hint.py` alone shows the hints you have opened. Try on your own first: the hints notice when you ask too early.
+`python3 hint.py` alone shows the hints you have opened. The first hint of a block opens at once, the next one only after a try of your own (the `raise` line is gone) and five minutes after the previous one.
 
 <img src="images/nodegraph.png" alt="nodegraph">
 

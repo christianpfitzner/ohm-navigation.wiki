@@ -138,4 +138,4 @@ Then try `goal_weight:=30.0`. Fill in table 2.
 
 > **✅ Checkpoint**
 >
-> `python3 check.py 1` passes. Reactive navigation avoids the walls, but it has no memory and no map: it does not get through a wall that lies between it and the goal.
+> `python3 check.py 1` passes and table 2 is filled in.

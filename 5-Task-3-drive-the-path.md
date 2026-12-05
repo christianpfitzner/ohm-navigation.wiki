@@ -138,4 +138,4 @@ Fill in table 4.
 
 > **✅ Checkpoint**
 >
-> `python3 check.py 3` passes. The global plan knows the walls, the laser knows what is in the way now: together the robot gets round an obstacle that is on no map.
+> `python3 check.py 3` passes and table 4 is filled in.
