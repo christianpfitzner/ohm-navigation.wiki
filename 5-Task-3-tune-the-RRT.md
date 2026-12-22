@@ -63,7 +63,7 @@ Terminal 2 prints the new value and the result of the new plan. The parameters o
 | `radius` 0.5 |   |   |   |
 
 - How many nodes does the tree have with `goal_bias` 1.0, and why? The RRT also works with `goal_bias` 0.0. Why is a small goal bias still useful?
-- With `iterations` 2000 the RRT finds no path. Does that mean there is none? What does the node do in task 2 when the RRT fails?
+- Which seeds fail with `iterations` 2000? From the iterations in [tables 2](3-Task-1-the-RRT) and 6: how large would you set `iterations` so that hardly a plan fails? Is there a value that guarantees a path?
 - What does `radius` 0.5 change at the opening? A real robot does not know its pose exactly. What can happen with `radius` 0.3?
 
 **Your choice.** Which parameters would you choose for this hall, and why? Which `step` would you choose for a hall without the narrow opening?

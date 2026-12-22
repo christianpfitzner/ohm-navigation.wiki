@@ -93,7 +93,7 @@ The node drives the robot to the point $`(6.5, 11.5)`$ and stops 0.15 m before i
 >
 > For carrot chasing the robot always drives towards a point a short distance ahead on the path, the carrot. The carrot moves on before the robot reaches it.
 
-The node resamples the path with one point every 5 cm (`resample`, given). The controller keeps two indices into this list: *closest*, the point nearest to the robot, and *carrot*, the first point at least $`L`$ away from the robot. The robot drives to the carrot with your `drive_to`. The closest point is searched only in a window of 40 points (2 m) starting at the previous one. This keeps the index from moving backwards or jumping to a later part of the path that passes nearby.
+The node resamples the path with one point every 5 cm (`resample`, given). The controller keeps two indices into this list: *closest*, the point nearest to the robot, and *carrot*, the first point at least $`L`$ away from the robot. The robot drives to the carrot with your `drive_to`. The closest point is searched only in a window of 40 points (2 m) starting at the previous one.
 
 > **Pseudo code: carrot**
 >
@@ -206,7 +206,8 @@ The RRT path consists of short random edges and zigzags. The shortcut removes th
 | `shortcut:=false` |   |   |   |   |   |
 
 - How much shorter is the path after the shortcut? Why can the shortcut not turn a path through the doors into one through the opening?
-- Without the shortcut the robot takes longer, although $`v_{max}`$ is the same. Why?
+- Without the shortcut the robot drives less than the length of the path. Where does it leave the path, and what checks that it stays clear of the walls there?
+- With the shortcut the nearest echo is smaller. Why does the shortened path pass closer to the walls?
 
 > **👁 What you should see**
 >

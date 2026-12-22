@@ -16,9 +16,7 @@
 
 **Configuration space.** The robot is a disc of radius 0.21 m. The node inflates every wall by 0.4 m (radius plus margin; script, obstacle inflation, figure 5.3), so the planner can treat the robot as a point. The result is the boolean array `free`. This part is given; RViz shows the inflated walls in cyan.
 
-**Algorithm.** The tree starts at the robot. In each iteration the RRT draws a random point $`{q_\text{rand}}`$ and finds the tree node nearest to it. From that node it moves at most $`\varepsilon`$ towards $`{q_\text{rand}}`$. If this segment is collision-free, its end point $`{q_\text{new}}`$ becomes a new node, and the node it started from becomes its parent (fig. 3). When a new node is within $`\varepsilon`$ of the goal and the segment to the goal is free, the goal is added and the search stops. The path is found by following the parents from the goal back to the start.
-
-Random samples fall mostly into large empty regions, and the node nearest to such a sample lies at the boundary of the tree. The tree therefore grows into unexplored space first (Voronoi bias). Reference: S. M. LaValle, *Rapidly-exploring random trees: a new tool for path planning*, Iowa State University, 1998.
+**Algorithm.** The tree starts at the robot. In each iteration the RRT draws a random point $`{q_\text{rand}}`$ and finds the tree node nearest to it. From that node it moves at most $`\varepsilon`$ towards $`{q_\text{rand}}`$. If this segment is collision-free, its end point $`{q_\text{new}}`$ becomes a new node, and the node it started from becomes its parent (fig. 3). When a new node is within $`\varepsilon`$ of the goal and the segment to the goal is free, the goal is added and the search stops. The path is found by following the parents from the goal back to the start. Reference: S. M. LaValle, *Rapidly-exploring random trees: a new tool for path planning*, Iowa State University, 1998.
 
 <img src="images/inline1.png" alt="figure">
 
@@ -138,9 +136,9 @@ Start the node with `task:=1`. It plans once; the robot does not move. RViz anim
 | `seed:=4` |   |   |   |   |   |
 | `seed:=5` |   |   |   |   |   |
 
-- Watch the tree grow. Why does it reach the far rooms before it has filled the start room?
-- The paths are about 26 m to 38 m long; the shortest path is about 22 m. Why does the RRT not find the shortest path, and why is the path different for every seed?
-- Why does `collision_free` check a point every half cell and not only the two end points?
+- Watch the tree grow. Why does it reach the far rooms before it has filled the start room? Think of the area of the hall in which a sample picks a given node as the nearest: which nodes have the largest?
+- The paths are about 26 m to 38 m long; the shortest path is about 22 m. Would the path get shorter if the RRT went on adding nodes after it has reached the goal? What would it have to do with them?
+- A check every half cell can still miss a cell whose corner the line just clips. Why is that harmless here?
 
 > **👁 What you should see**
 >
