@@ -4,7 +4,7 @@
 
 # Navigation
 
-*From the scan to the goal: first reactive, then with a plan*
+*RRT path planning, carrot chasing and a car*
 
 |  |  |  |  |
 |---|---|---|---|
@@ -13,42 +13,47 @@
 
 ## 1 Overview
 
-The robot stands in the upper left room of the hall `rooms` ([fig. 1](#1-overview)). It has to get to the goal in the upper right room. There is no straight way: walls and doors are in between.
+The robot starts in the upper left room of the hall `rooms` ([fig. 1](#1-overview)) and has to reach the goal in the upper right room. It has:
 
-- **Laser scanner**: 20 scans per second, 360 beams, up to 8 m.
-- **Pose**: the true pose of the robot, `/muster/truth`. Where the robot is was the question of labs 3 and 4; here it is given.
-- **Map**: the walls of the hall as an occupancy grid, cells of 0.1 m, on `/map`.
+- a laser scanner with 360 beams, 20 scans per second, range 8 m,
+- its true pose on `/muster/truth` (localisation was the topic of labs 3 and 4),
+- a map of the walls as an occupancy grid with 0.1 m cells on `/map`.
 
-Three ways to get there:
+The lab has four tasks:
 
-- **Task 1**, reactive: every scan goes straight to a velocity command. No map, no memory.
-- **Task 2**, global: Dijkstra's algorithm finds the shortest path through the map.
-- **Task 3**, both: the robot drives the path, and the laser watches for what the map does not know.
+- **Task 1**: implement a Rapidly-exploring Random Tree (RRT) that plans a path from the robot to the goal.
+- **Task 2**: write a controller that drives to a point, extend it to follow test paths with carrot chasing, and finally follow the shortened RRT path.
+- **Task 3**: change the parameters of the RRT and measure what they do.
+- **Task 4**: the robot becomes a car that cannot turn on the spot. Extend the RRT so that every edge is an arc the car can drive.
 
 <img src="images/hall.png" alt="hall">
 
-*Figure 1: The hall `rooms` of the simulator from above, 22 m $`\times`$ 16 m: six rooms and a corridor. Dark: walls. The robot starts in the upper left room, heading $`+x`$. The opening between the two upper left rooms is 1 m wide, the doors 1.5 to 2 m. In task 3 a pallet the map does not know stands in front of the door of the upper middle room (dashed).*
+*Figure 1: The hall `rooms`, 22 m $`\times`$ 16 m, with six rooms and a corridor. The robot starts in the upper left room facing $`+x`$. The opening between the two upper left rooms is 1 m wide, the doors 1.5 m to 2 m.*
 
 **Table 1:** Schedule.
 
 | min | task | done when |
 |---|---|---|
 | 0–10 | Getting started | the simulator runs |
-| 10–50 | [section 3](3-Task-1-reactive) Reactive | [table 2](3-Task-1-reactive) is filled in |
-| 50–110 | [section 4](4-Task-2-Dijkstra-on-the-grid) Dijkstra on the grid | [table 3](4-Task-2-Dijkstra-on-the-grid) is filled in |
-| 110–120 | break |   |
-| 120–165 | [section 5](5-Task-3-drive-the-path) Drive the path | [table 4](5-Task-3-drive-the-path) is filled in |
-| 165–180 | [section 6](6-Extra-task-A) Extra task: A\* | if time is left |
+| 10–65 | [section 3](3-Task-1-the-RRT) The RRT | [table 2](3-Task-1-the-RRT) is filled in |
+| 65–75 | break |   |
+| 75–125 | [section 4](4-Task-2-follow-a-path) Follow a path | [tables 3](4-Task-2-follow-a-path#21-drive-to-a-point), [4](4-Task-2-follow-a-path#22-follow-a-path) and [5](4-Task-2-follow-a-path#23-follow-the-rrt-path) are filled in |
+| 125–150 | [section 5](5-Task-3-tune-the-RRT) Tune the RRT | [tables 6](5-Task-3-tune-the-RRT) and [7](5-Task-3-tune-the-RRT) are filled in |
+| 150–180 | [section 6](6-Task-4-a-car) A car | [tables 8](6-Task-4-a-car) and [9](6-Task-4-a-car) are filled in |
 
-**Notation** as in the script. In the code the names are short:
+**Notation.**
 
-| script | code |  |
+| handout | code |  |
 |---|---|---|
-| $`\phi_i`$, $`r_i`$ | `angles`, `ranges` | angle and range of beam $`i`$, 0 = straight ahead, left positive |
-| $`f_1`$, $`f_2`$ | `f1`, `f2` | the two weighting functions |
-| $`\alpha`$, $`v`$, $`\omega`$ | `alpha`, `v`, `omega` | direction to drive, speed, turn rate |
-| $`c`$ | `cost` | the cost of the cheapest way from the start to a cell, in m |
-| predecessor | `parent` | the cell before a cell on that way |
-| $`(x, y, \phi_r)`$ | `pose` | the pose of the robot in the hall |
+| $`{q_\text{rand}}`$, $`{q_\text{new}}`$ | `q_rand`, `q_new` | random sample, new node |
+| $`i_\text{near}`$ | `i_near` | index of the node nearest to $`{q_\text{rand}}`$ |
+| $`\varepsilon`$ | `step` | maximum edge length of the tree, m |
+| $`p_\text{goal}`$ | `goal_bias` | probability that a sample is the goal |
+| $`L`$ | `lookahead` | distance from the robot to the carrot, m |
+| $`(x, y, \phi_r)`$ | `pose` | pose of the robot |
+| $`\Delta\phi`$ | `dphi` | heading error towards the target |
+| $`v`$, $`\omega`$ | `v`, `omega` | linear and angular velocity |
+| $`\delta`$, $`\delta_\text{max}`$ | `delta`, `steer_max` | steering angle of the car and its limit |
+| $`l`$ | `wheelbase` | distance between the axles of the car, m |
 
-Everything is in metres, seconds and radians. A cell of the grid is a pair `(row, col)`; row 0 is the bottom of the hall, column 0 its left edge.
+Units are metres, seconds and radians. A point is a tuple `(x, y)`, a grid cell a tuple `(row, col)`. Row 0 is the bottom edge of the hall, column 0 the left edge.
